@@ -125,10 +125,11 @@ class LoginRegisterController extends Controller
         $request->session()->regenerateToken();
         return redirect()->route('login')
             ->withSuccess('You have logged out successfully!');;
-    }    
+    }  
+
     public function index()
     {
-        
+
         $batas = 5;
         $jumlah_buku = Buku::count();
         $data_buku = Buku::orderBy('id', 'asc')->paginate($batas);
